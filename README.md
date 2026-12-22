@@ -107,6 +107,20 @@ beryllium/
 ### Prerequisites
 1. **Microsoft Visual Studio** (2022 or newer) with the **"Desktop development with C++"** workload installed (needed to compile the embedded C++ Luau VM).
 2. **Rust (`>= 1.92`, Edition `2024`)** via [rustup.rs](https://rustup.rs/).
+## Roblox Studio Setup
+
+To connect Beryllium to your local **Roblox Studio** (`RobloxStudioBeta`) playtest session:
+
+1. **Enable HTTP Service in Roblox Studio:**
+   * Open your place in **Roblox Studio**.
+   * Click **Home → Game Settings** (or **File → Game Settings**) in the top toolbar.
+   * Go to the **Security** tab.
+   * Toggle **Allow HTTP Requests** (`HttpService`) to **ON** and click **Save**.
+
+2. **Navigate to Bridges in Beryllium:**
+   * Launch **Beryllium** (`target\release\beryllium.exe` or `cargo run --release`).
+   * In the left **Explorer** sidebar, click **Bridge** (or click **Attach** on the editor action bar) to open the **Bridge & Trust** menu.
+   * Verify or reload `bridges/bridge.manifest.toml`, then switch your target context in the top bar to **Playtest Client** or **Playtest Server** before starting your Studio playtest.
 
 ### Build & Run
 
