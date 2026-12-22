@@ -1,0 +1,52 @@
+name: Build & Release Windows EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release EXE
+        run: cargo build --release
+
+      - name: Package release bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/beryllium
+          Copy-Item target/release/*.exe dist/beryllium/
+          if (Test-Path themes) { Copy-Item -Recurse themes dist/beryllium/ }
+          if (Test-Path bridges) { Copy-Item -Recurse bridges dist/beryllium/ }
+          Compress-Archive -Path dist/beryllium/* -DestinationPath dist/beryllium-windows-x64.zip
+
+      - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/release/*.exe
+            dist/beryllium-windows-x64.zip
+
+      - name: Upload Build Artifact (for manual runs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beryllium-windows-x64
+          path: |
+            target/release/*.exe
+            dist/beryllium-windows-x64.zip
