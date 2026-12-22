@@ -107,7 +107,6 @@ beryllium/
 ### Prerequisites
 1. **Microsoft Visual Studio** (2022 or newer) with the **"Desktop development with C++"** workload installed (needed to compile the embedded C++ Luau VM).
 2. **Rust (`>= 1.92`, Edition `2024`)** via [rustup.rs](https://rustup.rs/).
-## Roblox Studio Setup
 
 ## Roblox Studio Setup
 
