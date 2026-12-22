@@ -109,18 +109,23 @@ beryllium/
 2. **Rust (`>= 1.92`, Edition `2024`)** via [rustup.rs](https://rustup.rs/).
 ## Roblox Studio Setup
 
-To connect Beryllium to your local **Roblox Studio** (`RobloxStudioBeta`) playtest session:
+## Roblox Studio Setup
 
-1. **Enable HTTP Service in Roblox Studio:**
+To connect **Beryllium** to your local **Roblox Studio** (`RobloxStudioBeta`) session using the Beryllium Studio Connector Plugin:
+
+1. **Enable HTTP Requests in Roblox Studio:**
    * Open your place in **Roblox Studio**.
-   * Click **Home → Game Settings** (or **File → Game Settings**) in the top toolbar.
-   * Go to the **Security** tab.
+   * Go to **Home → Game Settings** (or **File → Game Settings**) → **Security**.
    * Toggle **Allow HTTP Requests** (`HttpService`) to **ON** and click **Save**.
 
-2. **Navigate to Bridges in Beryllium:**
+2. **Install the Studio Connector Plugin:**
+   * Save the Beryllium Studio Connector script into your Roblox Studio local plugins folder (`%LOCALAPPDATA%\Roblox\Plugins` on Windows), **or** paste it into a `Script` in Studio, right-click it in Explorer, and select **Save as Local Plugin...**.
+
+3. **Connect Beryllium to Studio:**
    * Launch **Beryllium** (`target\release\beryllium.exe` or `cargo run --release`).
-   * In the left **Explorer** sidebar, click **Bridge** (or click **Attach** on the editor action bar) to open the **Bridge & Trust** menu.
-   * Verify or reload `bridges/bridge.manifest.toml`, then switch your target context in the top bar to **Playtest Client** or **Playtest Server** before starting your Studio playtest.
+   * In the left **Explorer** sidebar, navigate to **Bridge** (or click **Attach** on the editor toolbar) to open the **Bridge** menu and ensure the local listener is active on `http://127.0.0.1:7780`.
+   * In **Roblox Studio**, open the **Plugins** tab and click **BerylliumBridge** in the **Beryllium** toolbar to connect.
+   * Select **Playtest Client** or **Playtest Server** in Beryllium's top bar and run your playtest—execution and Studio console logs will stream over `CompactHeader` + LZ4.
 
 ### Build & Run
 
