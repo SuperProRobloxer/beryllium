@@ -1,0 +1,57 @@
+BERYLLIUM BRIDGE INTERFACE EXCEPTION
+Additional permission under GNU GPL version 3 section 7
+
+Copyright (C) 2026 Beryllium Contributors (getBe.org)
+
+1. Scope of Exception
+If you create, link, load, or combine an independent plugin or bridge module
+("Community Bridge", such as a studio-bridge .dll, .dylib, or .so) with this
+Program ("Beryllium"), communicating with Beryllium strictly through the public
+interface defined in `include/bridge_api.h` and Beryllium's air-gapped IPC
+protocol, the copyright holders of Beryllium grant you an additional permission
+under Section 7 of the GNU General Public License, version 3 ("GPL-3.0"), to
+distribute and use that Community Bridge under the conditions below.
+
+2. Right to Obfuscate & Distribute Without Source Code
+Notwithstanding Sections 4, 5, and 6 of GPL-3.0, you are permitted to distribute
+an eligible Community Bridge in compiled, packed, encrypted, or obfuscated
+non-source form, and without providing the Corresponding Source code for the
+Community Bridge itself, PROVIDED THAT every condition in Section 3 below is
+strictly satisfied.
+
+3. Mandatory Conditions (Free-of-Charge / Interface Integrity)
+This exception applies ONLY if all of the following conditions are met:
+
+  (a) Strictly Free of Charge (Gratis):
+      The Community Bridge—including all features, updates, loaders, keys,
+      access mechanisms, and builds—must be distributed and made available to
+      all users completely free of charge (zero monetary price). This exception
+      DOES NOT apply if any fee, subscription, paid license key, paywalled
+      access, paid early access, commercial bundling, or mandatory donation is
+      charged or solicited to download, unlock, or run the Community Bridge.
+
+  (b) Clean Interface Boundary:
+      The Community Bridge must be an independent work that interacts with
+      Beryllium solely across the `include/bridge_api.h` ABI boundary and
+      Beryllium's brokered IPC layer. It must not statically link, copy, embed,
+      or incorporate source or object code from Beryllium's core executable.
+
+  (c) Beryllium Core Remains Strictly GPL-3.0:
+      All of Beryllium itself—including `src/`, `themes/`, `include/bridge_api.h`,
+      and any modifications you make to Beryllium or `bridge_api.h`—remains
+      strictly licensed under GPL-3.0-only without this exception relaxing your
+      obligation to release Corresponding Source for Beryllium. If you modify
+      `include/bridge_api.h` or Beryllium's core and distribute the modified
+      version, you must release the Corresponding Source of those modifications
+      under GPL-3.0.
+
+4. Effect of Non-Compliance (Paid or Modified Bridges)
+If a Community Bridge is sold, monetized, paywalled, or fails any condition in
+Section 3, this additional permission does NOT apply, and distribution of the
+combined or linked work is governed solely by the unmodified terms of GPL-3.0
+(requiring full, unobfuscated Corresponding Source under GPL-3.0).
+
+5. Downstream Removal (GPL-3.0 Section 7)
+When you convey a copy of Beryllium or a modified version of Beryllium, you may,
+at your option, remove this additional permission from your copy in accordance
+with Section 7 of GPL-3.0.
