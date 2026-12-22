@@ -1,0 +1,9 @@
+name = "Fluent Obsidian"
+acrylic_tint = [15, 17, 23, 215]
+panel_tint = [20, 23, 31, 210]
+accent_rgb = [56, 189, 248]
+success_rgb = [74, 222, 128]
+warning_rgb = [251, 191, 36]
+danger_rgb = [248, 113, 113]
+specular_border_alpha = 22
+corner_radius = 10.0

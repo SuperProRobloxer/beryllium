@@ -1,0 +1,57 @@
+[workspace]
+members = [".", "crates/beryllium-plug"]
+resolver = "3"
+
+[package]
+name = "beryllium"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[dependencies]
+beryllium-plug = { path = "crates/beryllium-plug" }
+anyhow = "1.0.105"
+base64 = "0.23.1"
+eframe = { version = "0.38.0", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "system_fonts",
+] }
+flume = "0.12.0"
+full_moon = { version = "3.0.0", features = ["luau"] }
+goblin = "0.10.7"
+lz4_flex = "0.14.2"
+mlua = { version = "0.12.3", features = ["luau", "serialize", "send"] }
+parking_lot = "0.13.0"
+rayon = "1.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.153"
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+toml = "1.2.3"
+ureq = { version = "3.5.2", default-features = false, features = ["json", "native-tls"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+window-vibrancy = "0.8.1"
+zstd = "0.14.3"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = "debuginfo"

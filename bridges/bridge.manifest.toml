@@ -1,0 +1,39 @@
+# Beryllium Studio Bridge Manifest (Hot-Reloadable via Bridge Inspector)
+schema_version = 1
+
+[bridge]
+name = "studio-bridge"
+version = "0.1.0"
+license = "GPL-3.0-only"
+target_process_windows = "RobloxStudioBeta.exe"
+target_process_macos = "RobloxStudio"
+target_process_linux = "RobloxStudioBeta"
+allow_player_client = true
+
+[transport]
+default_uri = "pipe+connect://beryllium_studio"
+fallback_uri = "shm+connect://beryllium_shm?cap=1048576"
+frame_mode = "CompactHeader"
+enable_lz4 = true
+max_frame_bytes = 16777216
+
+[capabilities]
+hookmetamethod = true
+hookfunction = true
+getgc = true
+decompile = true
+firesignal = true
+Drawing = true
+crypt = true
+lz4 = true
+getgenv = true
+request = true
+
+[channels]
+control = 0
+execute = 1
+console = 2
+debugger = 3
+remote_spy = 4
+ghost_diff = 5
+vfs_broker = 6
