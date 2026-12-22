@@ -8,7 +8,7 @@
 [![RAM Usage: <100 MB](https://img.shields.io/badge/Memory%20Usage-%3C100%20MB%20Idle%20%26%20Active-60A5FA.svg)](#performance--resource-footprint)
 [![Built with Rust](https://img.shields.io/badge/Core-Rust%202024%20%2B%20Luau%20v14-FDBA74.svg)](#tech-stack)
 
-**Official Domain:** [getBe.org](https://getbe.org) · **License:** GNU GPL-3.0 with `bridge_api.h` Free Community Bridge Exception
+**Official Domain:** · **License:** GNU GPL-3.0 with `bridge_api.h` Free Community Bridge Exception
 
 > **Scope & Affiliation Notice:** Beryllium is engineered strictly for local **Roblox Studio** (`RobloxStudioBeta`) development, toolbox auditing, and isolated `mlua` Luau sandboxes. The Beryllium maintainers have zero affiliation with, and neither host nor endorse, any third-party bridges targeting the live player client (`RobloxPlayerBeta`).
 
